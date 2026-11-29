@@ -6,7 +6,11 @@ import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 const ReactPlayer = dynamic(() => import("react-player"), { ssr: false });
 
-export default function VideoSection() {
+export default function VideoSection({
+    videoUrl = "https://www.youtube.com/watch?v=PMmG52TrrGA",
+}: {
+    videoUrl?: string;
+}) {
     const containerRef = useRef(null);
     const [isMuted, setIsMuted] = useState(true);
     const [isManualPause, setIsManualPause] = useState(false);
@@ -19,7 +23,7 @@ export default function VideoSection() {
         <section ref={containerRef} className="relative w-full bg-black overflow-hidden group">
             <div className="w-full aspect-video pointer-events-none scale-105">
                 <ReactPlayer
-                    src="https://www.youtube.com/watch?v=PMmG52TrrGA"
+                    src={videoUrl}
                     width="100%"
                     height="100%"
                     playing={shouldPlay}

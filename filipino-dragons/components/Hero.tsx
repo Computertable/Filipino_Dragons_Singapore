@@ -2,13 +2,16 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 
-export default function Hero() {
+export default function Hero({
+  heroImage = "/hero-bg.jpg",
+}: {
+  heroImage?: string;
+}) {
   return (
     <section className="relative h-screen w-full bg-(--brand-black) overflow-hidden flex items-center">
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-90"
-        // style={{ backgroundImage: "url('/ccwc_3.PNG')" }}
-        style={{ backgroundImage: "url('/hero-bg.jpg')" }}
+        style={{ backgroundImage: `url('${heroImage}')` }}
       />
       
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
