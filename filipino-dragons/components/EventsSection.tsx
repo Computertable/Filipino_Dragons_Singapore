@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useRef, useEffect, useMemo } from "react"; // Added useMemo
 import { X, Plus } from "lucide-react";
 
-interface Race {
+export interface Race {
   id: string;
   title: string;
   date: string;
@@ -12,7 +12,7 @@ interface Race {
   photos: string[];
 }
 
-const MANUAL_EVENTS: Race[] = [
+const DEFAULT_EVENTS: Race[] = [
   {
     id: "tampines-race",
     title: "Tampines Race",
@@ -82,73 +82,18 @@ const MANUAL_EVENTS: Race[] = [
   },
 ];
 
-export default function EventsSection() {
-  const [events] = useState<Race[]>(MANUAL_EVENTS); // Removed setEvents as it's not used now
+export default function EventsSection({ events }: { events?: Race[] }) {
+  const activeEvents =
+    events && events.length > 0 ? events : DEFAULT_EVENTS;
   const [activeGallery, setActiveGallery] = useState<Race | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const scrollPosition = useRef(0);
 
   const sortedEvents = useMemo(() => {
-  return [...events].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
-}, [events]);
-
- /* 
-  // COMMENTED OUT OLD WP FETCH CODE
-  // Fetch WP Data
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const res = await fetch(
-          "https://filipinodragons.org.sg/wp-json/wp/v2/events"
-        );
-        const eventsData = await res.json();
-
-        const parser = new DOMParser();
-
-        const eventsWithImages: Race[] = await Promise.all(
-          eventsData.map(async (event: any) => {
-            const mediaRes = await fetch(
-              `https://filipinodragons.org.sg/wp-json/wp/v2/media?parent=${event.id}`
-            );
-            const media = await mediaRes.json();
-
-            // Parse HTML content
-            const doc = parser.parseFromString(
-              event.content.rendered,
-              "text/html"
-            );
-
-            // Extract date
-            const dateline = doc.querySelector("body > p")?.textContent?.trim() || "";
-
-            // Extract only gallery images (cleaner than media API)
-            const galleryImages = Array.from(
-              doc.querySelectorAll(".wp-block-gallery img")
-            ).map((img) => img.getAttribute("src") || "");
-
-            return {
-              id: event.slug,
-              title: event.title.rendered,
-              date: dateline,
-              coverImage:
-                media?.[0]?.source_url ||
-                galleryImages[0],
-              photos: galleryImages.length ? galleryImages : media.map((m: any) => m.source_url),
-            };
-          })
-        );
-
-        setEvents(eventsWithImages);
-      } catch (error) {
-        console.error("Failed to fetch WP events:", error);
-      }
-    }
-
-    fetchData();
-  }, []);
-  */
+    return [...activeEvents].sort(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+    );
+  }, [activeEvents]);
 
 
   useEffect(() => {

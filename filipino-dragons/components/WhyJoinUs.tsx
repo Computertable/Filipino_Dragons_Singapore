@@ -3,7 +3,17 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 
-const TRAINING_SESSIONS = [
+export interface TrainingSession {
+  id: string | number;
+  title: string;
+  days: string;
+  type: string;
+  description: string;
+  image: string;
+  tag: string;
+}
+
+const DEFAULT_TRAINING_SESSIONS: TrainingSession[] = [
   {
     id: 1,
     title: "Ground Protocol",
@@ -33,9 +43,15 @@ const TRAINING_SESSIONS = [
   }
 ];
 
-export default function TrainingSection() {
+export default function TrainingSection({
+  sessions,
+}: {
+  sessions?: TrainingSession[];
+}) {
+  const activeSessions =
+    sessions && sessions.length > 0 ? sessions : DEFAULT_TRAINING_SESSIONS;
   const [[page, direction], setPage] = useState([0, 0]);
-  const activeIndex = Math.abs(page % TRAINING_SESSIONS.length);
+  const activeIndex = Math.abs(page % activeSessions.length);
 
   const paginate = (newDirection: number) => {
     setPage([page + newDirection, newDirection]);
@@ -86,7 +102,7 @@ export default function TrainingSection() {
             
             {/* PAGINATION DOTS (Crucial for Mobile CX) */}
             <div className="flex gap-2 mb-8">
-              {TRAINING_SESSIONS.map((_, i) => (
+              {activeSessions.map((_, i) => (
                 <div 
                   key={i}
                   className={`h-1.5 transition-all duration-300 rounded-full ${i === activeIndex ? "w-8 bg-(--brand-blue)" : "w-2 bg-black/10"}`}
@@ -138,23 +154,23 @@ export default function TrainingSection() {
                   <div className="bg-white rounded-[32px] md:rounded-[40px] p-3 md:p-4 shadow-xl shadow-black/5 border border-black/5">
                     <div className="relative h-[300px] md:h-[400px] rounded-[24px] md:rounded-[32px] overflow-hidden mb-6">
                       <img 
-                        src={TRAINING_SESSIONS[activeIndex].image} 
+                        src={activeSessions[activeIndex].image} 
                         className="w-full h-full object-cover pointer-events-none"
-                        alt={TRAINING_SESSIONS[activeIndex].title}
+                        alt={activeSessions[activeIndex].title}
                       />
                       <div className="font-montserrat absolute top-4 left-4 px-4 py-1.5 backdrop-blur-md bg-black/40 border border-white/20 rounded-full text-[10px] font-bold text-white uppercase tracking-widest">
-                        {TRAINING_SESSIONS[activeIndex].days}
+                        {activeSessions[activeIndex].days}
                       </div>
                     </div>
                     <div className="px-3 pb-2">
                       <p className="font-montserrat font-bold text-(--brand-blue) uppercase text-[10px] tracking-[0.2em] mb-1">
-                        {TRAINING_SESSIONS[activeIndex].type}
+                        {activeSessions[activeIndex].type}
                       </p>
                       <h3 className="text-xl md:text-2xl font-moderniz tracking-tighter uppercase mb-2">
-                        {TRAINING_SESSIONS[activeIndex].title}
+                        {activeSessions[activeIndex].title}
                       </h3>
                       <p className="text-neutral-500 text-xs md:text-sm font-montserrat leading-relaxed">
-                        {TRAINING_SESSIONS[activeIndex].description}
+                        {activeSessions[activeIndex].description}
                       </p>
                     </div>
                   </div>
@@ -163,13 +179,13 @@ export default function TrainingSection() {
                   <div className="hidden md:block opacity-30 grayscale scale-95 blur-[1px] bg-white rounded-[40px] p-4">
                      <div className="relative h-[450px] rounded-[32px] overflow-hidden mb-6">
                       <img 
-                        src={TRAINING_SESSIONS[(activeIndex + 1) % TRAINING_SESSIONS.length].image} 
+                        src={activeSessions[(activeIndex + 1) % activeSessions.length].image} 
                         className="w-full h-full object-cover"
                         alt="Next"
                       />
                     </div>
                     <h3 className="text-xl font-moderniz tracking-tighter uppercase text-neutral-400">
-                      {TRAINING_SESSIONS[(activeIndex + 1) % TRAINING_SESSIONS.length].title}
+                      {activeSessions[(activeIndex + 1) % activeSessions.length].title}
                     </h3>
                   </div>
                 </motion.div>

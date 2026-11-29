@@ -1,27 +1,55 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ParallaxSection from "@/components/ParallaxSection";
-import SponsorSection from "@/components/Sponsors"
-import EventsSection from "@/components/EventsSection";
+import SponsorSection, { type SponsorItem } from "@/components/Sponsors";
+import EventsSection, { type Race } from "@/components/EventsSection";
 import VideoSection from "@/components/Video";
 import Footer from "@/components/Footer";
-import TrainingSection from "@/components/WhyJoinUs";
+import TrainingSection, { type TrainingSession } from "@/components/WhyJoinUs";
 import JoinBreaker from "@/components/JoinBreaker";
+import { sanityFetch } from "@/sanity/lib/client";
+import {
+  EVENTS_QUERY,
+  SITE_SETTINGS_QUERY,
+  SPONSORS_QUERY,
+  TRAINING_SESSIONS_QUERY,
+} from "@/sanity/lib/queries";
 
-export default function Home() {
+interface SiteSettingsData {
+  heroImage?: string;
+  youtubeVideoUrl?: string;
+}
+
+export default async function Home() {
+  const [events, allSponsors, trainingSessions, siteSettings] =
+    await Promise.all([
+      sanityFetch<Race[]>({ query: EVENTS_QUERY }),
+      sanityFetch<SponsorItem[]>({ query: SPONSORS_QUERY }),
+      sanityFetch<TrainingSession[]>({ query: TRAINING_SESSIONS_QUERY }),
+      sanityFetch<SiteSettingsData>({ query: SITE_SETTINGS_QUERY }),
+    ]);
+
+  const sponsors = allSponsors?.filter((s) => s.category === "sponsor");
+  const partners = allSponsors?.filter((s) => s.category === "partner");
+  const affiliations = allSponsors?.filter((s) => s.category === "affiliation");
+
   return (
     <main>
       <Navbar />
-      <Hero />
-      
+      <Hero heroImage={siteSettings?.heroImage || undefined} />
+
       <ParallaxSection />
-      <VideoSection/>
-      <TrainingSection />
-      <EventsSection/>
-     
-      <JoinBreaker/>
-      <SponsorSection/>
-      <Footer/>
+      <VideoSection videoUrl={siteSettings?.youtubeVideoUrl || undefined} />
+      <TrainingSection sessions={trainingSessions || undefined} />
+      <EventsSection events={events || undefined} />
+
+      <JoinBreaker />
+      <SponsorSection
+        sponsors={sponsors}
+        partners={partners}
+        affiliations={affiliations}
+      />
+      <Footer />
     </main>
   );
 }

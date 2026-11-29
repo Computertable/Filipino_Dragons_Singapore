@@ -1,23 +1,43 @@
 "use client";
 import { motion } from "framer-motion";
 
-export default function SponsorSection() {
-  const sponsors = [
-    { name: "Hazonas", logo: "/logos/hazonas.png", link: "https://www.hazonas.com/" },
-    { name: "Al Capone's", logo: "/logos/alcapones.png", link: "https://alcaponesg.com/pages/locations" },
-    { name: "Dot", logo: "/logos/dot.png", link: "https://www.facebook.com/dalaine.ong" }
-  ];
+export interface SponsorItem {
+  name: string;
+  logo: string;
+  link?: string;
+  category?: "sponsor" | "partner" | "affiliation";
+}
 
-  const partners = [
-    { name: "RD Fitness", logo: "/logos/RD_Fitness_RED.png", link: "https://rd-fitness.com/" }
-  ];
+const DEFAULT_SPONSORS: SponsorItem[] = [
+  { name: "Hazonas", logo: "/logos/hazonas.png", link: "https://www.hazonas.com/" },
+  { name: "Al Capone's", logo: "/logos/alcapones.png", link: "https://alcaponesg.com/pages/locations" },
+  { name: "Dot", logo: "/logos/dot.png", link: "https://www.facebook.com/dalaine.ong" },
+];
 
-  const affiliations = [
-    { name: "SDBA", logo: "/logos/SDBA.png", link: "https://www.hazonas.com/" },
-    { name: "IDBF", logo: "/logos/IDBC.png", link: "https://alcaponesg.com/pages/locations" }
-  ];
+const DEFAULT_PARTNERS: SponsorItem[] = [
+  { name: "RD Fitness", logo: "/logos/RD_Fitness_RED.png", link: "https://rd-fitness.com/" },
+];
 
-  const LogoGrid = ({ items, title }: { items: any[], title: string }) => (
+const DEFAULT_AFFILIATIONS: SponsorItem[] = [
+  { name: "SDBA", logo: "/logos/SDBA.png", link: "https://www.hazonas.com/" },
+  { name: "IDBF", logo: "/logos/IDBC.png", link: "https://alcaponesg.com/pages/locations" },
+];
+
+export default function SponsorSection({
+  sponsors,
+  partners,
+  affiliations,
+}: {
+  sponsors?: SponsorItem[];
+  partners?: SponsorItem[];
+  affiliations?: SponsorItem[];
+}) {
+  const activeSponsors = sponsors && sponsors.length > 0 ? sponsors : DEFAULT_SPONSORS;
+  const activePartners = partners && partners.length > 0 ? partners : DEFAULT_PARTNERS;
+  const activeAffiliations =
+    affiliations && affiliations.length > 0 ? affiliations : DEFAULT_AFFILIATIONS;
+
+  const LogoGrid = ({ items, title }: { items: SponsorItem[]; title: string }) => (
     <div className="flex flex-col items-center">
       <h3 className="font-moderniz text-lg font-black tracking-[0.5em] uppercase text-neutral-400 mb-16 md:mb-20 text-center">
         {title}
@@ -58,9 +78,9 @@ export default function SponsorSection() {
     <section className="py-24 md:py-32 bg-white border-t border-neutral-100">
       <div className="max-w-7xl mx-auto px-6 flex flex-col gap-32">
         
-        <LogoGrid items={sponsors} title="Proudly Fuelled By" />
-        <LogoGrid items={partners} title="In Partnership With" />
-        <LogoGrid items={affiliations} title="Affiliations" />
+        <LogoGrid items={activeSponsors} title="Proudly Fuelled By" />
+        <LogoGrid items={activePartners} title="In Partnership With" />
+        <LogoGrid items={activeAffiliations} title="Affiliations" />
 
       </div>
     </section>
