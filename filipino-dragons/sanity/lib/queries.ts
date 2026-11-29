@@ -64,3 +64,47 @@ export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings" && _id == "sit
   ibmRegistrationUrl,
   "ibmRulesPdfUrl": ibmRulesPdf.asset->url
 }`;
+
+export const NAV_PAGES_QUERY = groq`*[_type == "page" && showInNavbar == true] | order(navOrder asc, title asc) {
+  "label": coalesce(navLabel, title),
+  "href": "/" + slug.current
+}`;
+
+export const ALL_PAGE_SLUGS_QUERY = groq`*[_type == "page" && defined(slug.current)] {
+  "slug": slug.current
+}`;
+
+export const PAGE_BY_SLUG_QUERY = groq`*[_type == "page" && slug.current == $slug][0] {
+  title,
+  "slug": slug.current,
+  heroEyebrow,
+  heroHighlight,
+  heroSubtitle,
+  "heroImage": heroImage.asset->url,
+  sections[] {
+    _key,
+    _type,
+    heading,
+    eyebrow,
+    body,
+    description,
+    primaryLabel,
+    primaryUrl,
+    secondaryLabel,
+    secondaryUrl,
+    cards[] {
+      _key,
+      tag,
+      title,
+      description,
+      "image": image.asset->url,
+      linkLabel,
+      linkUrl
+    },
+    images[] {
+      _key,
+      caption,
+      "url": asset->url
+    }
+  }
+}`;
