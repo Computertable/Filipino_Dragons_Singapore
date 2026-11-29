@@ -6,9 +6,11 @@ import { coachType } from "./coachType";
 import { sponsorType } from "./sponsorType";
 import { trainingSessionType } from "./trainingSessionType";
 import { siteSettingsType } from "./siteSettingsType";
+import { pageType } from "./pageType";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
+    pageType,
     eventType,
     teamMemberType,
     testimonialType,

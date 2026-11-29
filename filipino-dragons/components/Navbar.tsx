@@ -5,7 +5,16 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
-export default function Navbar() {
+export interface NavLinkItem {
+  label: string;
+  href: string;
+}
+
+export default function Navbar({
+  extraLinks = [],
+}: {
+  extraLinks?: NavLinkItem[];
+}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const pathName = usePathname();
@@ -62,6 +71,11 @@ export default function Navbar() {
             <a href="/#events" className="hover:text-(--brand-gold)">Events</a>
             <a href="/ibm" className="hover:text-(--brand-gold)">IBM</a>
             <a href="/about" className="hover:text-(--brand-gold)">About</a>
+            {extraLinks.map((link) => (
+              <a key={link.href} href={link.href} className="hover:text-(--brand-gold)">
+                {link.label}
+              </a>
+            ))}
             <a href="/contact" className="hover:text-(--brand-gold)">Contact</a>
           </div>
 
@@ -120,6 +134,15 @@ export default function Navbar() {
                 <a href="/#events" onClick={() => setIsOpen(false)}>Events</a>
                 <a href="/ibm" onClick={() => setIsOpen(false)}>IBM</a>
                 <a href="/about" onClick={() => setIsOpen(false)}>About</a>
+                {extraLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                ))}
                 <a href="/contact" onClick={() => setIsOpen(false)}>Contact</a>
 
                 {/* CTA */}

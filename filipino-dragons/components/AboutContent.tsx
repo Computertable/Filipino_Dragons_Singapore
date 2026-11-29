@@ -1,7 +1,7 @@
 "use client";
 
 import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
+import Navbar, { type NavLinkItem } from "@/components/Navbar";
 import { motion } from "framer-motion";
 
 export interface TeamMember {
@@ -128,10 +128,12 @@ export default function AboutContent({
   teamMembers,
   testimonials,
   coach,
+  navLinks,
 }: {
   teamMembers?: TeamMember[];
   testimonials?: Testimonial[];
   coach?: CoachProfile | null;
+  navLinks?: NavLinkItem[];
 }) {
   const hasSanityTeam = teamMembers && teamMembers.length > 0;
   const executive = hasSanityTeam
@@ -156,7 +158,7 @@ export default function AboutContent({
 
   return (
     <>
-      <Navbar />
+      <Navbar extraLinks={navLinks} />
       <main className="bg-black">
         <section className="pt-32 pb-24 px-6 overflow-hidden">
           <div className="max-w-7xl mx-auto">

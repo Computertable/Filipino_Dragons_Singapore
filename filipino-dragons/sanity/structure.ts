@@ -4,6 +4,8 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title("FDS Content Manager")
     .items([
+      S.documentTypeListItem("page").title("Custom Pages"),
+      S.divider(),
       S.documentTypeListItem("event").title("Events & Photo Galleries"),
       S.documentTypeListItem("trainingSession").title("Training Schedule"),
       S.divider(),

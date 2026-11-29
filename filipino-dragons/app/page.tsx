@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+import Navbar, { type NavLinkItem } from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ParallaxSection from "@/components/ParallaxSection";
 import SponsorSection, { type SponsorItem } from "@/components/Sponsors";
@@ -10,6 +10,7 @@ import JoinBreaker from "@/components/JoinBreaker";
 import { sanityFetch } from "@/sanity/lib/client";
 import {
   EVENTS_QUERY,
+  NAV_PAGES_QUERY,
   SITE_SETTINGS_QUERY,
   SPONSORS_QUERY,
   TRAINING_SESSIONS_QUERY,
@@ -21,12 +22,13 @@ interface SiteSettingsData {
 }
 
 export default async function Home() {
-  const [events, allSponsors, trainingSessions, siteSettings] =
+  const [events, allSponsors, trainingSessions, siteSettings, navLinks] =
     await Promise.all([
       sanityFetch<Race[]>({ query: EVENTS_QUERY }),
       sanityFetch<SponsorItem[]>({ query: SPONSORS_QUERY }),
       sanityFetch<TrainingSession[]>({ query: TRAINING_SESSIONS_QUERY }),
       sanityFetch<SiteSettingsData>({ query: SITE_SETTINGS_QUERY }),
+      sanityFetch<NavLinkItem[]>({ query: NAV_PAGES_QUERY }),
     ]);
 
   const sponsors = allSponsors?.filter((s) => s.category === "sponsor");
@@ -35,7 +37,7 @@ export default async function Home() {
 
   return (
     <main>
-      <Navbar />
+      <Navbar extraLinks={navLinks || undefined} />
       <Hero heroImage={siteSettings?.heroImage || undefined} />
 
       <ParallaxSection />

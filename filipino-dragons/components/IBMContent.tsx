@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, FileText, ArrowRight } from "lucide-react";
-import Navbar from "@/components/Navbar";
+import Navbar, { type NavLinkItem } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export interface IBMSettings {
@@ -20,7 +20,13 @@ export interface IBMSettings {
   ibmRulesPdfUrl?: string;
 }
 
-export default function IBMContent({ settings }: { settings?: IBMSettings | null }) {
+export default function IBMContent({
+  settings,
+  navLinks,
+}: {
+  settings?: IBMSettings | null;
+  navLinks?: NavLinkItem[];
+}) {
   const eventDate = settings?.ibmEventDate || "Sunday, 7 June 2026";
   const eventLocation = settings?.ibmEventLocation || "PAssion WaVe @ Bedok Reservoir";
   const posterImage = settings?.ibmPosterImage || "/ibm/poster.png";
@@ -38,7 +44,7 @@ export default function IBMContent({ settings }: { settings?: IBMSettings | null
 
   return (
     <main className="bg-black min-h-screen overflow-x-hidden text-white">
-      <Navbar />
+      <Navbar extraLinks={navLinks} />
 
       <section className="relative h-screen min-h-[600px] flex items-center justify-center pt-20">
         <div className="absolute inset-0 z-0">
